@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реєстрація</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="logo" href="{{ url_for('index') }}">Flask Forms</a>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}">Головна</a>
+                <a href="{{ url_for('profile') }}">Профіль</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="panel">
+            <p class="eyebrow">Create</p>
+            <h1>Реєстрація користувача</h1>
+
+            <form class="form" action="{{ url_for('register') }}" method="post">
+                <label>
+                    Ім'я
+                    <input type="text" name="name" placeholder="Микола" required>
+                </label>
+
+                <label>
+                    Email
+                    <input type="email" name="email" placeholder="mykola@example.com" required>
+                </label>
+
+                <label>
+                    Пароль
+                    <input type="password" name="password" placeholder="Мінімум 6 символів" required>
+                </label>
+
+                <button class="button" type="submit">Створити профіль</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Головна</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="logo" href="{{ url_for('index') }}">Flask Forms</a>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}">Головна</a>
+                <a href="{{ url_for('profile') }}">Профіль</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="hero">
+            <p class="eyebrow">Jinja templates</p>
+            <h1>Вчимо шаблони далі</h1>
+            <p>
+                Розглянемо спадкування у шаблонах та підключення часткових шаблонів. 
+            </p>
+            <a class="button" href="{{ url_for('register') }}">Зареєструватися</a>
+        </section>
+    </main>
+</body>
+</html>

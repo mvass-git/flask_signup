@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профіль</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="logo" href="{{ url_for('index') }}">Flask Forms</a>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}">Головна</a>
+                <a href="{{ url_for('profile') }}">Профіль</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="panel">
+            <p class="eyebrow">Read</p>
+            <h1>Профіль</h1>
+
+            {% if user %}
+                <p>Вітаємо, {{ user.name }}!</p>
+                <p>Ваш email: {{ user.email }}</p>
+            {% else %}
+                <p>Користувач ще не авторизований.</p>
+                <a class="button secondary" href="{{ url_for('register') }}">Перейти до реєстрації</a>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
